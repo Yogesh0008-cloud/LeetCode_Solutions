@@ -39,3 +39,29 @@
 
 <p>&nbsp;</p>
 <strong>Follow-up:&nbsp;</strong>Can you come up with an algorithm that is less than <code>O(n<sup>2</sup>)</code><font face="monospace">&nbsp;</font>time complexity?
+<hr>
+
+## Solution notes
+
+**Approach: One-pass hash map**
+
+For each value, calculate the number needed to reach the target:
+
+`needed = target - nums[i]`
+
+- If `needed` is already in the map, return its saved index and the current index.
+- Otherwise, store the current value and its index.
+- The map stores only values seen earlier, so the same array element is never used twice.
+
+### Complexity
+
+- **Time:** O(n) average — each element is processed once, with average O(1) hash-map lookup and insertion.
+- **Space:** O(n) — in the worst case, the map stores almost every element.
+
+### Important edge case
+
+For `nums = [3, 3]` and `target = 6`, the first 3 is stored. When the second 3 is visited, the map already contains the needed value, so the answer is `[0, 1]`.
+
+### C++ note
+
+The implementation uses `unordered_map<int, int>` to map each previously visited number to its index. It is compatible with the LeetCode function-submission format.
